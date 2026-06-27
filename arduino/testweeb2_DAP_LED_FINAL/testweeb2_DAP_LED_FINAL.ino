@@ -26,7 +26,7 @@
 // -------------------- WiFi / Flask --------------------
 const char* ssid = "Redmi Note 14 Pro";
 const char* password = "12345678900";
-const char* flaskServerUrl = "https://test-ai-1-my5e.onrender.com/api/sensor-data";
+const char* flaskServerUrl = "https://synaps-hydro-final-version.onrender.com/api/sensor-data";
 
 const long TIMEZONE_OFFSET_SEC = 3600;
 const char* NTP_SERVER = "pool.ntp.org";
