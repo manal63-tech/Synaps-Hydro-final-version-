@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: hydromon
+    env: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app
+    preDeployCommand: flask db upgrade
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FLASK_APP
+        value: app.py
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hydromon-db
+          property: connectionString
+
+databases:
+  - name: hydromon-db
+    databaseName: hydromon
+    user: hydromon
+    plan: free
